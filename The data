@@ -1,0 +1,239 @@
+==================================================
+RANDOM FOREST MODEL
+==================================================
+
+Training Random Forest Classifier...
+
+Random Forest Results:
+  Accuracy: 0.9737
+  Precision: 1.0000
+  Recall: 0.9286
+  F1-Score: 0.9630
+  AUC-ROC: 0.9967
+
+Classification Report for Random Forest:
+              precision    recall  f1-score   support
+
+      Benign       0.96      1.00      0.98        72
+   Malignant       1.00      0.93      0.96        42
+
+    accuracy                           0.97       114
+   macro avg       0.98      0.96      0.97       114
+weighted avg       0.97      0.97      0.97       114
+
+
+Top 10 Most Important Features (Random Forest):
+                 feature  importance
+23            area_worst    0.150803
+27  concave points_worst    0.132394
+20          radius_worst    0.094819
+7    concave points_mean    0.086863
+22       perimeter_worst    0.084278
+2         perimeter_mean    0.081592
+0            radius_mean    0.062960
+6         concavity_mean    0.051505
+3              area_mean    0.047969
+26       concavity_worst    0.031415
+
+==================================================
+XGBOOST MODEL
+==================================================
+
+Training XGBoost Classifier...
+
+XGBoost Results:
+  Accuracy: 0.9649
+  Precision: 1.0000
+  Recall: 0.9048
+  F1-Score: 0.9500
+  AUC-ROC: 0.9927
+
+Classification Report for XGBoost:
+              precision    recall  f1-score   support
+
+      Benign       0.95      1.00      0.97        72
+   Malignant       1.00      0.90      0.95        42
+
+    accuracy                           0.96       114
+   macro avg       0.97      0.95      0.96       114
+weighted avg       0.97      0.96      0.96       114
+
+
+==================================================
+DEEP LEARNING MODEL (20 EPOCHS)
+==================================================
+
+Deep Learning Model Architecture:
+Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ dense (Dense)                   │ (None, 128)            │         3,968 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 128)            │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 64)             │         8,256 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 64)             │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 64)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 32)             │         2,080 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 32)             │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_2 (Dropout)             │ (None, 32)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_3 (Dense)                 │ (None, 16)             │           528 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_3           │ (None, 16)             │            64 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_3 (Dropout)             │ (None, 16)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_4 (Dense)                 │ (None, 1)              │            17 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 15,809 (61.75 KB)
+ Trainable params: 15,329 (59.88 KB)
+ Non-trainable params: 480 (1.88 KB)
+
+Training Deep Learning Model for 20 epochs...
+Epoch 1/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 5s 35ms/step - accuracy: 0.6091 - auc: 0.6691 - loss: 0.7757 - precision: 0.5233 - recall: 0.5513 - val_accuracy: 0.3956 - val_auc: 0.9254 - val_loss: 1.0603 - val_precision: 0.3529 - val_recall: 1.0000
+Epoch 2/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.7918 - auc: 0.8592 - loss: 0.4575 - precision: 0.7754 - recall: 0.6919 - val_accuracy: 0.8132 - val_auc: 0.9451 - val_loss: 0.5466 - val_precision: 0.6512 - val_recall: 0.9333
+Epoch 3/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.8413 - auc: 0.8530 - loss: 0.4189 - precision: 0.8999 - recall: 0.6929 - val_accuracy: 0.9011 - val_auc: 0.9489 - val_loss: 0.3660 - val_precision: 0.8387 - val_recall: 0.8667
+Epoch 4/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.8341 - auc: 0.8886 - loss: 0.4096 - precision: 0.8408 - recall: 0.7355 - val_accuracy: 0.9451 - val_auc: 0.9552 - val_loss: 0.2947 - val_precision: 0.9630 - val_recall: 0.8667
+Epoch 5/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.8569 - auc: 0.9342 - loss: 0.3134 - precision: 0.8742 - recall: 0.7603 - val_accuracy: 0.9451 - val_auc: 0.9552 - val_loss: 0.2535 - val_precision: 0.9630 - val_recall: 0.8667
+Epoch 6/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.8856 - auc: 0.9386 - loss: 0.2926 - precision: 0.9236 - recall: 0.7885 - val_accuracy: 0.9341 - val_auc: 0.9596 - val_loss: 0.2335 - val_precision: 0.9615 - val_recall: 0.8333
+Epoch 7/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.8585 - auc: 0.9366 - loss: 0.3099 - precision: 0.8868 - recall: 0.7538 - val_accuracy: 0.9341 - val_auc: 0.9598 - val_loss: 0.2224 - val_precision: 0.9615 - val_recall: 0.8333
+Epoch 8/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.8972 - auc: 0.9508 - loss: 0.2705 - precision: 0.9509 - recall: 0.7916 - val_accuracy: 0.9341 - val_auc: 0.9634 - val_loss: 0.2128 - val_precision: 0.9615 - val_recall: 0.8333
+Epoch 9/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.8863 - auc: 0.9578 - loss: 0.2518 - precision: 0.9204 - recall: 0.7933 - val_accuracy: 0.9231 - val_auc: 0.9710 - val_loss: 0.1970 - val_precision: 0.9259 - val_recall: 0.8333
+Epoch 10/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.9175 - auc: 0.9648 - loss: 0.2305 - precision: 0.9220 - recall: 0.8730 - val_accuracy: 0.9121 - val_auc: 0.9719 - val_loss: 0.1847 - val_precision: 0.8929 - val_recall: 0.8333
+Epoch 11/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.9207 - auc: 0.9562 - loss: 0.2527 - precision: 0.9305 - recall: 0.8720 - val_accuracy: 0.9121 - val_auc: 0.9721 - val_loss: 0.1753 - val_precision: 0.8929 - val_recall: 0.8333
+Epoch 12/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.9322 - auc: 0.9606 - loss: 0.2243 - precision: 0.9424 - recall: 0.8898 - val_accuracy: 0.9231 - val_auc: 0.9746 - val_loss: 0.1681 - val_precision: 0.8966 - val_recall: 0.8667
+Epoch 13/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.9177 - auc: 0.9732 - loss: 0.2141 - precision: 0.9351 - recall: 0.8610 - val_accuracy: 0.9231 - val_auc: 0.9781 - val_loss: 0.1596 - val_precision: 0.8966 - val_recall: 0.8667
+Epoch 14/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 9ms/step - accuracy: 0.9190 - auc: 0.9757 - loss: 0.1968 - precision: 0.9597 - recall: 0.8397 - val_accuracy: 0.9231 - val_auc: 0.9773 - val_loss: 0.1640 - val_precision: 0.8966 - val_recall: 0.8667
+Epoch 15/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.9335 - auc: 0.9831 - loss: 0.1730 - precision: 0.9540 - recall: 0.8821 - val_accuracy: 0.9341 - val_auc: 0.9790 - val_loss: 0.1631 - val_precision: 0.9000 - val_recall: 0.9000
+Epoch 16/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.9183 - auc: 0.9737 - loss: 0.2029 - precision: 0.9448 - recall: 0.8519 - val_accuracy: 0.9341 - val_auc: 0.9798 - val_loss: 0.1600 - val_precision: 0.9000 - val_recall: 0.9000
+Epoch 17/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.9318 - auc: 0.9791 - loss: 0.1798 - precision: 0.9558 - recall: 0.8752 - val_accuracy: 0.9341 - val_auc: 0.9792 - val_loss: 0.1587 - val_precision: 0.9000 - val_recall: 0.9000
+Epoch 18/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.9245 - auc: 0.9843 - loss: 0.1761 - precision: 0.9563 - recall: 0.8565 - val_accuracy: 0.9231 - val_auc: 0.9817 - val_loss: 0.1531 - val_precision: 0.8966 - val_recall: 0.8667
+Epoch 19/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.9235 - auc: 0.9792 - loss: 0.1922 - precision: 0.9437 - recall: 0.8671 - val_accuracy: 0.9341 - val_auc: 0.9822 - val_loss: 0.1515 - val_precision: 0.9000 - val_recall: 0.9000
+Epoch 20/20
+23/23 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.9173 - auc: 0.9841 - loss: 0.1740 - precision: 0.9285 - recall: 0.8661 - val_accuracy: 0.9341 - val_auc: 0.9822 - val_loss: 0.1452 - val_precision: 0.9000 - val_recall: 0.9000
+Restoring model weights from the end of the best epoch: 20.
+
+==================================================
+DEEP LEARNING MODEL EVALUATION
+==================================================
+
+Deep Learning Model Results (20 epochs):
+  Accuracy: 0.9737
+  Precision: 1.0000
+  Recall: 0.9286
+  F1-Score: 0.9630
+  AUC-ROC: 0.9945
+
+==================================================
+VISUALIZATIONS
+==================================================
+
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+==================================================
+DETAILED MODEL COMPARISON
+==================================================
+
+Model Performance Comparison:
+      Metric  Random Forest  XGBoost  Deep Learning
+0   Accuracy         0.9737   0.9649         0.9737
+1  Precision         1.0000   1.0000         1.0000
+2     Recall         0.9286   0.9048         0.9286
+3   F1-Score         0.9630   0.9500         0.9630
+4    AUC-ROC         0.9967   0.9927         0.9945
+
+--------------------------------------------------
+Best Model by Metric:
+--------------------------------------------------
+Accuracy: Random Forest (0.9737)
+Precision: Random Forest (1.0000)
+Recall: Random Forest (0.9286)
+F1-Score: Random Forest (0.9630)
+AUC-ROC: Random Forest (0.9967)
+
+==================================================
+OVERALL BEST MODEL: Random Forest
+==================================================
+  Accuracy: 0.9737
+  Precision: 1.0000
+  Recall: 0.9286
+  F1-Score: 0.9630
+  AUC-ROC: 0.9967
+
+==================================================
+SAVING MODELS
+==================================================
+✓ Random Forest model saved as 'random_forest_model.pkl'
+✓ XGBoost model saved as 'xgboost_model.pkl'
+✓ Deep Learning model saved as 'deep_learning_model.h5'
+✓ Scaler saved as 'scaler.pkl'
+✓ Label encoder saved as 'label_encoder.pkl'
+
+==================================================
+PREDICTION FUNCTION EXAMPLE
+==================================================
+
+Testing predictions on first test sample:
+Actual: B
+
+Random Forest Prediction:
+  Predicted: B
+  Probability of Malignant: 0.0189
+  Confidence: 0.9811
+  ✗ Incorrect
+
+XGBoost Prediction:
+  Predicted: B
+  Probability of Malignant: 0.0027
+  Confidence: 0.9973
+  ✗ Incorrect
+
+Deep Learning Prediction:
+  Predicted: B
+  Probability of Malignant: 0.0068
+  Confidence: 0.9932
+  ✗ Incorrect
+
+==================================================
+CROSS-VALIDATION
+==================================================
+
+5-Fold Cross-validation F1-Scores for Random Forest:
+  Scores: [1.         0.98507463 0.90909091 0.95522388 0.88571429]
+  Mean F1-Score: 0.9470 (+/- 0.0873)
+
+5-Fold Cross-validation F1-Scores for XGBoost:
+  Scores: [0.98507463 0.98507463 0.89552239 0.95384615 0.88571429]
+  Mean F1-Score: 0.9410 (+/- 0.0857)
